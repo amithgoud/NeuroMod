@@ -1,0 +1,45 @@
+{
+  "Cover": "# Comparative Analysis of Statistical and Machine Learning Models for Predictive Analytics\n\n**Statistical Modeling (24AM5PCSML)** · B.M.S. College of Engineering · Department of Machine Learning\n\n**Project** — Statistical and Machine Learning Analysis of Neuromodulation-Inspired Mechanisms in Artificial Neural Networks\n\n**Dataset** — NeuroMod generated classifier runs, based on a controlled synthetic binary classification benchmark  \n**SDG** — 9, Industry, Innovation and Infrastructure  \n**Semester and section** — [Semester] · [Section]\n\n| Student name | USN | Signature |\n|---|---|---|\n| [Student 1] | [USN] | [Signature] |\n| [Student 2] | [USN] | [Signature] |\n| [Student 3] | [USN] | [Signature] |\n| [Student 4] | [USN] | [Signature] |\n\nFaculty name [Name] · valuation [Marks] · signature [Signature] · date [Date]. Faculty acceptance of the generated dataset remains to be confirmed.",
+  "Problem identification": "Measure how hidden activation gain, oracle distractor suppression and the effective SGD step size affect final classifier validation cross entropy under controlled distractor noise. A 20→64→32→2 classifier (Model A) produces run outcomes. Regression models (Model B) use the four settings to predict those outcomes on unseen configurations. Hidden layers compute tanh(g(Wx+b)), the input gate multiplies the final 15 features by 1−suppression, and the SGD step size is 0.05 times the learning multiplier.",
+  "Dataset selection": "The synthetic benchmark uses 20 independent normal inputs. Labels threshold 1.2x₀−0.9x₁+0.8x₂x₃+0.5sin(x₄)+ε, with independent ε of SD 0.2. The fixed stratified benchmark split is 60/20/20. Distractor noise draws and initialization and batch order streams are matched where applicable. The regression dataset contains one row per attempted classifier run.",
+  "Exploratory data analysis": "Plots and outcome summaries use the regression development split. Failure counts cover the entire execution. Interaction means use complete available sets of attention–noise cells at matched gain and multiplier. Error bars show seed standard deviations.",
+  "Simple linear regression": "The gain coefficient estimates the marginal cross-entropy change per unit gain under the linear specification.",
+  "Multiple and extended linear regression": "The multiple-regression coefficients describe conditional changes per factor unit. The hierarchical extended model adds centered gain squared and the product of centered suppression and noise. Coefficients and conventional two-sided tests are saved together.",
+  "Regression assumption testing": "Use residual and component plots to assess functional form, Q–Q and Shapiro–Wilk to assess residual normality, and scale–location plots and Breusch–Pagan to assess variance. VIF and condition numbers summarize collinearity. Matched seeds and replicated configurations induce dependence. Conventional OLS inference is descriptive, and HC3 addresses variance heterogeneity only.",
+  "Estimator validation": "Configurations stay intact in grouped folds. Seed-block bootstrap percentiles measure exploratory coefficient stability with few seeds.",
+  "Phase results": "Read effect sizes and intervals alongside diagnostics and the grouped predictive results. Slopes summarize the fitted model over the studied settings.",
+  "Feature selection": "Training mutual information and scaled LASSO coefficients characterize associations. Nested fold permutation importance measures loss of predictive accuracy. Selected Ridge tunes its feature count within grouped folds.",
+  "Regularization": "Ridge and LASSO use fold-fitted scaling. Alpha is chosen by grouped CV.",
+  "Machine learning development": "Compare mean-only, simple, multiple, extended, regularized, polynomial and forest models. XGBoost participates when installed.",
+  "Model evaluation": "MAE and RMSE are measured in cross-entropy units. R² quantifies reduction in squared error relative to target variation.",
+  "Comparative analysis": "Frozen comparators use the same configuration holdout.",
+  "Final model selection": "Choose by grouped CV RMSE and prefer the earliest, simpler comparator among models within 1% of the best score.",
+  "Real-world interpretation": "Surrogates can screen settings for follow-up runs on this controlled task. The synthetic labels, oracle feature partition, fixed budget and seed count limit generalization.",
+  "Conclusion": "## Final results and SDG justification\n\nThe measured evidence concerns an artificial classifier under static modulation. SDG 9 relevance comes from a reproducible research workflow for investigating adaptive computation. The study measures neither industrial impact nor energy use.",
+  "References": "[PyTorch documentation](https://pytorch.org/docs/stable/) · [scikit-learn documentation](https://scikit-learn.org/stable/) · [statsmodels documentation](https://www.statsmodels.org/).",
+  "Figures": {
+    "Exploratory data analysis": [
+      "target",
+      "box",
+      "scatter",
+      "pearson",
+      "spearman",
+      "learning_curves",
+      "baseline",
+      "interaction"
+    ],
+    "Regression assumption testing": [
+      "simple_diagnostics",
+      "multiple_diagnostics",
+      "extended_diagnostics",
+      "multiple_partial_residuals"
+    ],
+    "Estimator validation": [
+      "multiple_bootstrap",
+      "extended_bootstrap"
+    ],
+    "Comparative analysis": [
+      "holdout"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+profile: pilot
+examples: 6000
+epochs: 10
+batch_size: 64
+base_lr: 0.05
+threshold: 0.4
+data_seed: 2026
+order_seed: 621
+device: cpu
+gain: [0.5,1,2]
+attention_suppression: [0,0.6]
+learning_multiplier: [0.5,1,1.5]
+noise_std: [0,0.3]
+seeds: [11,22,33]
