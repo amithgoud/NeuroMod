@@ -1,0 +1,4 @@
+changed_factor,low,high,conditioning_factor,conditioning_low,conditioning_high,mean,seed_sd,seeds,negative_seeds,matched_rows
+gain,0.5,2.0,attention_suppression,0.0,0.9,-0.0819906232257684,0.017587381435545,5,5,60
+gain,0.5,2.0,learning_multiplier,0.5,1.5,0.04240146391093731,0.022751870974825766,5,0,80
+attention_suppression,0.0,0.9,learning_multiplier,0.5,1.5,-0.014861148037016391,0.01052309735290455,5,5,80

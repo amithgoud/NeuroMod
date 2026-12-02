@@ -15,7 +15,9 @@ SECTIONS = (
         ("Multiple and extended linear regression", ("ols_summary.csv",)),
         ("Regression assumption testing", ("diagnostics.csv",)),
         ("Estimator validation", ("bootstrap_intervals.csv",)),
-        ("Phase results", ()))),
+        ("Phase results", ("factor_contrasts.csv", "gain_curvature.csv", "attention_noise_did.csv",
+                           "mechanism_interactions.csv", "convergence_by_multiplier.csv",
+                           "best_matched_baseline.csv", "baseline_consistency.csv")))),
     ("Phase 2", (
         ("Feature selection", ("feature_selection.csv", "permutation_importance.csv")),
         ("Regularization", ()),

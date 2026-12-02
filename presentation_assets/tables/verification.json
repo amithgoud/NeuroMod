@@ -1,0 +1,15 @@
+{
+  "runs": 960,
+  "successful": 960,
+  "failed": 0,
+  "epochs": 28800,
+  "test_rows": 960,
+  "configurations": 192,
+  "holdout_configurations": 39,
+  "duration_seconds": 1261.488837001787,
+  "winner": "Random Forest",
+  "cv_rmse": 0.012751547884249568,
+  "mae": 0.005638600558352383,
+  "rmse": 0.009623120994729062,
+  "r2": 0.9862134834609431
+}

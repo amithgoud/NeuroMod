@@ -1,0 +1,17 @@
+# Repository and methodology audit
+
+The audit uses the original project specification, including its summary of the two AAT phases. Faculty should confirm the generated dataset and review submission fields against the original course form.
+
+| Area | Finding | Resolution or boundary |
+|---|---|---|
+| Model A mathematics | The gate acts on the distractors after noise, gain acts before tanh in each hidden layer, and the SGD multiplier changes the optimizer's step size. Matched baseline and independent classifier test reporting are present. | Retained the training architecture, randomness, protocol and manifests. |
+| Model B inputs | Final accuracy, run time, test metrics and validation-derived outcomes would leak information if used as inputs. | Existing regressors use only the four controlled factors. Added artifact readback for grouping, measured targets, predictions and scores. |
+| Development and evaluation | Configuration groups remain intact during development and in the independent holdout. CV scores are also used for tuning, so the chosen candidate's CV score is subject to selection optimism. | Frozen holdout scores remain the estimate for previously unseen configurations of this benchmark. Repeated seeds and a shared benchmark limit the scope. |
+| Permutation importance | Independent row shuffles can give different feature settings to seed replicates of the same configuration. | Shuffle across configurations inside validation folds and keep replicates together. Permutations can still form combinations away from the design grid. Interpret the result as model reliance. |
+| OLS inference | Conventional and HC3 outputs do not resolve matched seed dependence. A polynomial approximation can still miss nonlinear structure. | Keep diagnostic p-values descriptive. Present five-seed bootstrap intervals alongside matched effects and seed dispersion. |
+| Scientific findings | Original report covered overall model comparison and a limited suppression contrast. | Added matched gain steps, gain curvature, suppression × noise, pairwise mechanism interactions, threshold crossing and complete-seed rankings. These post-selection summaries never tune Model B. |
+| Best configuration | A single best run could reward a favorable seed, and selection among many settings gives optimism. | Rank complete-seed configurations by mean validation loss, pair the winner with the neutral at the same seed and noise, then report test metrics as separate support. |
+| Predictor | Marginal min–max bounds marked unsupported joint configurations as interpolation. | Classify points with the convex hull of development settings and block estimates outside it. A real measured run can still be shown. |
+| Dashboard | Pages and output controls were too sparse for the required walkthrough. | Seven pages now separate measurement and prediction, expose charts and CSV downloads, and include an opt-in short training demo. |
+| Generated links | Relative links to ignored experiment artifacts broke in a clean clone. | README gives local file locations and commands. The handoff includes its own selected tables and figures. |
+| Optional work | External MNIST, learned/state-dependent modulation, randomness controls beyond the configured seeds, and memory experiments are outside the static core design. | Deferred. A separate protocol is required to claim test-time distribution-shift robustness. |

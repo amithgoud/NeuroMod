@@ -9,7 +9,6 @@ from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.dummy import DummyRegressor
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.feature_selection import SelectKBest, mutual_info_regression
-from sklearn.inspection import permutation_importance
 from sklearn.linear_model import Lasso, LinearRegression, Ridge
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import GridSearchCV
@@ -42,6 +41,24 @@ def metrics(actual, predicted):
     return dict(mae=mean_absolute_error(actual, predicted),
                 rmse=np.sqrt(mean_squared_error(actual, predicted)),
                 r2=r2_score(actual, predicted, force_finite=False) if len(actual) > 1 else np.nan)
+
+
+def configuration_permutation(estimator, x, y, groups, repeats=12):
+    """Shuffle factor values across settings and assign each value to all seed replicates."""
+    group_ids = np.asarray(groups)
+    codes, _ = pd.factorize(group_ids, sort=True)
+    settings = x.groupby(group_ids, sort=True).first()
+    base = np.sqrt(mean_squared_error(y, estimator.predict(x)))
+    rng = np.random.default_rng(411)
+    importance = {}
+    for factor in FACTORS:
+        varied = x.copy()
+        increases = []
+        for _ in range(repeats):
+            varied[factor] = rng.permutation(settings[factor].to_numpy())[codes]
+            increases.append(np.sqrt(mean_squared_error(y, estimator.predict(varied))) - base)
+        importance[factor] = float(np.mean(increases))
+    return importance
 
 
 def candidates():
@@ -117,10 +134,10 @@ def compare(root, profile, train, holdout, folds):
         search = GridSearchCV(Pipeline([*steps, ("model", model)]), grid, cv=inner,
                               scoring=SCORING["rmse"], n_jobs=1, error_score="raise")
         search.fit(x.iloc[fit], y.iloc[fit], groups=groups)
-        permutation = permutation_importance(search.best_estimator_, x.iloc[val], y.iloc[val],
-                                              scoring=SCORING["rmse"], n_repeats=12, random_state=411)
+        permutation = configuration_permutation(search.best_estimator_, x.iloc[val], y.iloc[val],
+                                                train.iloc[val].config_id)
         perm_rows.extend(dict(fold=number, factor=factor, rmse_increase=value)
-                         for factor, value in zip(FACTORS, permutation.importances_mean))
+                         for factor, value in permutation.items())
     write_csv(tables / "permutation_importance.csv", pd.DataFrame(perm_rows))
     lasso = fitted["LASSO"].named_steps["model"].coef_
     write_csv(tables / "feature_selection.csv", pd.DataFrame(

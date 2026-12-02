@@ -145,7 +145,9 @@ def analyze(root: Path, profile: str, repeats: int):
         return
     phase_one(root, training, repeats)
     from .regression import compare
+    from .findings import summarize
 
     compare(root, manifest["config"].get("design_label", profile), training, held, folds)
     final_contrasts(root, valid)
+    summarize(root)
     write_json(root / "tables" / "analysis_status.json", {"status": "Completed", "bootstrap_repeats": repeats})

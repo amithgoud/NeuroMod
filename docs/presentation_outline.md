@@ -16,3 +16,5 @@
 14. Discuss limitations, reproducibility and future dynamic modulation research.
 
 Use actual figures and tables from the selected profile. Mark unavailable results as pending.
+
+See the [presentation handoff](../presentation_assets/PRESENTATION_HANDOFF.md) for evidence and speaker notes.

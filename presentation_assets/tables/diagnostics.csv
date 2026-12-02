@@ -1,0 +1,4 @@
+model,status,shapiro_p,breusch_pagan_p,seed_blocks,reset_p,bootstrap_failures,bootstrap_requested
+Simple,Descriptive; repeated seeds/configurations,3.6636068177258e-15,0.33838818214861927,5,3.00097473039336e-117,0,1000
+Multiple,Descriptive; repeated seeds/configurations,4.3711531260007355e-14,2.59400602678909e-27,5,1.0027796082891673e-57,0,1000
+Extended,Descriptive; repeated seeds/configurations,2.884642553777996e-14,4.999809340590047e-10,5,0.029597560549304524,0,1000

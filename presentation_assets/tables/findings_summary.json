@@ -1,0 +1,28 @@
+{
+  "runs": 960,
+  "successful": 960,
+  "configurations": 192,
+  "epochs": 30,
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55
+  ],
+  "best": {
+    "gain": 2.0,
+    "attention_suppression": 0.9,
+    "learning_multiplier": 0.5,
+    "noise_std": 0.0,
+    "mean_loss": 0.1306595742702484,
+    "seed_sd": 0.0033978676350003086,
+    "mean_validation_accuracy": 0.9473333239555359,
+    "seeds": 5.0
+  },
+  "best_beats_baseline": 5,
+  "best_baseline_pairs": 5,
+  "best_mean_delta": -0.06475420296192169,
+  "modulated_beats_baseline": 513,
+  "modulated_baseline_pairs": 940
+}

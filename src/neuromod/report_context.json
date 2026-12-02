@@ -8,7 +8,7 @@
   "Regression assumption testing": "Use residual and component plots to assess functional form, Q–Q and Shapiro–Wilk to assess residual normality, and scale–location plots and Breusch–Pagan to assess variance. VIF and condition numbers summarize collinearity. Matched seeds and replicated configurations induce dependence. Conventional OLS inference is descriptive, and HC3 addresses variance heterogeneity only.",
   "Estimator validation": "Configurations stay intact in grouped folds. Seed-block bootstrap percentiles measure exploratory coefficient stability with few seeds.",
   "Phase results": "Read effect sizes and intervals alongside diagnostics and the grouped predictive results. Slopes summarize the fitted model over the studied settings.",
-  "Feature selection": "Training mutual information and scaled LASSO coefficients characterize associations. Nested fold permutation importance measures loss of predictive accuracy. Selected Ridge tunes its feature count within grouped folds.",
+  "Feature selection": "Training mutual information and scaled LASSO coefficients characterize associations. Nested fold permutation importance measures the RMSE increase when factor values are shuffled across configurations while keeping seed replicates together. Selected Ridge tunes its feature count within grouped folds.",
   "Regularization": "Ridge and LASSO use fold-fitted scaling. Alpha is chosen by grouped CV.",
   "Machine learning development": "Compare mean-only, simple, multiple, extended, regularized, polynomial and forest models. XGBoost participates when installed.",
   "Model evaluation": "MAE and RMSE are measured in cross-entropy units. R² quantifies reduction in squared error relative to target variation.",

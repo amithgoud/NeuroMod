@@ -1,0 +1,4 @@
+learning_multiplier,runs,reached,reach_fraction,mean_restricted_epochs,seed_sd_epochs
+0.5,320,320,1.0,3.984375,0.28427195935406646
+1.0,320,320,1.0,2.26875,0.09270248108869575
+1.5,320,320,1.0,1.709375,0.13331705629813465

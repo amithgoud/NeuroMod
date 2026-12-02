@@ -1,0 +1,53 @@
+{
+  "rows": 960,
+  "columns": 19,
+  "types": {
+    "run_id": "str",
+    "config_id": "str",
+    "seed": "int64",
+    "gain": "float64",
+    "attention_suppression": "float64",
+    "learning_multiplier": "float64",
+    "noise_std": "float64",
+    "effective_lr": "float64",
+    "epochs": "int64",
+    "final_train_loss": "float64",
+    "final_val_loss": "float64",
+    "final_val_accuracy": "float64",
+    "clean_val_accuracy": "float64",
+    "convergence_epoch": "int64",
+    "duration_seconds": "float64",
+    "status": "str",
+    "error": "float64",
+    "profile": "str",
+    "device": "str"
+  },
+  "missing": {
+    "run_id": 0,
+    "config_id": 0,
+    "seed": 0,
+    "gain": 0,
+    "attention_suppression": 0,
+    "learning_multiplier": 0,
+    "noise_std": 0,
+    "effective_lr": 0,
+    "epochs": 0,
+    "final_train_loss": 0,
+    "final_val_loss": 0,
+    "final_val_accuracy": 0,
+    "clean_val_accuracy": 0,
+    "convergence_epoch": 0,
+    "duration_seconds": 0,
+    "status": 0,
+    "error": 960,
+    "profile": 0,
+    "device": 0
+  },
+  "duplicate_ids": 0,
+  "configurations": 192,
+  "failed": 0,
+  "excluded": 0,
+  "replicate_counts": {
+    "5": 192
+  }
+}

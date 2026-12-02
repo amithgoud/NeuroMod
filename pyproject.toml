@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "neuromod"
 version = "1.0.0"
 requires-python = ">=3.11"
-dependencies = ["torch", "numpy", "pandas", "scipy", "statsmodels", "scikit-learn", "matplotlib", "seaborn", "PyYAML", "joblib", "threadpoolctl", "streamlit"]
+dependencies = ["torch", "numpy", "pandas", "scipy", "statsmodels", "scikit-learn", "matplotlib", "seaborn", "PyYAML", "joblib", "threadpoolctl", "streamlit", "altair"]
 
 [project.optional-dependencies]
 dev = ["pytest"]

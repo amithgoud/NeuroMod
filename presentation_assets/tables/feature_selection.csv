@@ -1,0 +1,5 @@
+factor,mutual_information,scaled_lasso_coefficient,lasso_selected
+gain,0.6648077793109706,-0.05352145550709981,True
+attention_suppression,0.5740092911995907,-0.014593959991850149,True
+learning_multiplier,0.19021028660729344,-0.00820233718791099,True
+noise_std,0.0,0.001017273591889861,True

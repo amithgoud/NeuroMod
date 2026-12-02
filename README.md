@@ -2,6 +2,20 @@
 
 NeuroMod measures how static modulation changes a synthetic-task classifier, then predicts final validation cross entropy on unseen configurations. See [the specification](NeuroMod_Project_Specification.md) and [implementation plan](PLAN.md).
 
+## Results gallery
+
+The full experiment completed **960 runs across 192 configurations** with zero failures. Random Forest achieved a holdout RMSE of **0.00962** on 39 unseen configurations.
+
+| Experimental workflow | Measured effect of gain and suppression |
+|---|---|
+| ![Benchmark, classifier, measured runs and surrogate](presentation_assets/diagrams/architecture.png) | ![Validation loss by gain and suppression across noise levels](presentation_assets/figures/factor_response.png) |
+
+| Matched classifier learning curves | Surrogate model comparison |
+|---|---|
+| ![Validation loss by epoch for the best setting and matched neutral](presentation_assets/figures/matched_learning_curves.png) | ![Grouped CV and holdout RMSE for each surrogate](presentation_assets/figures/model_comparison.png) |
+
+Browse the [presentation figures](presentation_assets/figures), [diagrams](presentation_assets/diagrams), and experiment plots for [smoke](presentation_assets/experiment_figures/smoke), [pilot](presentation_assets/experiment_figures/pilot), [reduced](presentation_assets/experiment_figures/reduced), and [full](presentation_assets/experiment_figures/full). The [research findings](presentation_assets/RESEARCH_FINDINGS.md) explain the results and their limitations.
+
 ## Quickstart
 
 From the repository root with Python 3.12 for the pinned Windows CPU environment:
@@ -29,6 +43,16 @@ python -m neuromod.cli report --profile full
 streamlit run app.py
 ```
 
+For the presentation handoff, after the experiment, analysis and report complete, run:
+
+```text
+python -m neuromod.verification artifacts/full
+python -m neuromod.handoff artifacts/full
+python -m streamlit run app.py
+```
+
+To verify other completed designs, pass their artifact directories to `neuromod.verification`. If only reduced results are available, verify and export from `artifacts/reduced`. Select the matching design in Streamlit. The simulator's optional training demo runs separately from the experiment. Use local, trusted model files.
+
 Review pilot failures and timing before starting the full run. The full profile targets 192 configurations × five seeds. Each command accepts `--output-dir` for the profile directory. Retain the entire artifact directory for reproducibility. Resume reconstructs CSVs from atomic journals, including failed attempts. If interrupted and the process has exited, remove its stale `.running` file before resuming. Start a fresh artifact directory if the configuration, code or manifest environment changes. Use the Streamlit predictor only with trusted, locally generated joblib files.
 
 ## Reduced factorial
@@ -49,7 +73,7 @@ See [AAT report guide](docs/aat_report.md), [presentation outline](docs/presenta
 
 ## Verification on 2 December 2026
 
-Windows CPU, Python 3.12.16, with the pinned packages on the import path. The final `python -m pytest -q` run returned `8 passed in 16.62s`.
+Windows CPU, Python 3.12.16, with the pinned packages on the import path. The final `python -m pytest -q` run returned `12 passed in 16.68s`.
 
 | Workflow | Observed result |
 |---|---|
@@ -60,4 +84,6 @@ Windows CPU, Python 3.12.16, with the pinned packages on the import path. The fi
 | Streamlit AppTest | Verified no-data guidance, smoke experiment display, reduced Phase 1 and Phase 2 tables, and both predictor outputs |
 | Reduced artifact readback | Final validation targets matched epoch 30, configuration groups stayed intact, and the saved model reproduced holdout predictions |
 
-The reduced experiment recorded 164.51 training seconds across the 120 runs. Random Forest was selected with grouped CV RMSE 0.02385. On the five held-out configurations (25 runs), it achieved MAE 0.02607, RMSE 0.03351 and R² 0.77524. See the [generated reduced report](artifacts/reduced/report.md) and [holdout comparison](artifacts/reduced/tables/holdout_metrics.csv). XGBoost was unavailable in this environment and skipped. The 960-run full grid remains pending.
+The reduced experiment recorded 164.51 training seconds across the 120 runs. Random Forest was selected with grouped CV RMSE 0.02385. On the five held-out configurations (25 runs), it achieved MAE 0.02607, RMSE 0.03351 and R² 0.77524. Its generated report and holdout comparison are in `artifacts/reduced/report.md` and `artifacts/reduced/tables/holdout_metrics.csv`. XGBoost was unavailable in this environment and skipped.
+
+The presentation audit completed the original 960-run experiment with zero failures. The final suite passed 12 tests, and all seven Streamlit pages passed interaction checks. See [presentation readiness](PRESENTATION_READINESS.md), [repository audit](docs/repository_audit.md) and the [presentation handoff](presentation_assets/PRESENTATION_HANDOFF.md) for the verified full results.
